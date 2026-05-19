@@ -1,6 +1,6 @@
 # Privacy Policy — FreeReader
 
-**Application:** FreeReader (`com.justin.docreader.coqui`)
+**Application:** FreeReader (`com.goodenoughtools.docreader.free`)
 **Last updated:** 2026-05-18
 
 ---
@@ -8,7 +8,7 @@
 ## 1. Who We Are
 
 FreeReader is an offline document reader and text-to-speech application developed by **Good Enough Tools**.
-Contact: jthiba1995@gmail.com
+Contact: goodenoughtools@gmail.com
 
 ---
 
@@ -109,4 +109,4 @@ If a future version of the app changes how data is handled (for example, when cl
 
 ## 9. Contact
 
-Questions about this policy: jthiba1995@gmail.com
+Questions about this policy: goodenoughtools@gmail.com

@@ -1,7 +1,7 @@
 # freereader-legal
 
 Public legal documents for **FreeReader**, an offline document reader and on-device TTS app
-by **Good Enough Tools** (`com.justin.docreader.coqui`).
+by **Good Enough Tools** (`com.goodenoughtools.docreader.free`).
 
 ## Live links
 
@@ -20,4 +20,4 @@ The FreeReader app source lives in a separate private repository. This repo hold
 
 ## Contact
 
-privacy / data requests: <jthiba1995@gmail.com>
+privacy / data requests: <goodenoughtools@gmail.com>
