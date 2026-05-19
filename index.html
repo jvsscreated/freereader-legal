@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — FreeReader</title>
+<meta name="description" content="Privacy policy for FreeReader, an offline document reader and text-to-speech application.">
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #5a5a5a;
+    --rule: #e5e5e5;
+    --code-bg: #f3f3f3;
+    --link: #0758c2;
+    --accent: #1a1a1a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1419;
+      --fg: #e8e8e8;
+      --muted: #9aa3ad;
+      --rule: #232a32;
+      --code-bg: #1c2228;
+      --link: #6ab7ff;
+      --accent: #ffffff;
+    }
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 48px 24px 96px;
+  }
+  h1, h2, h3 { color: var(--accent); line-height: 1.25; }
+  h1 { font-size: 1.9rem; margin: 0 0 4px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 12px; padding-top: 24px; border-top: 1px solid var(--rule); }
+  h2:first-of-type { border-top: none; padding-top: 0; }
+  h3 { font-size: 1.05rem; margin: 24px 0 8px; }
+  p { margin: 12px 0; }
+  ul { padding-left: 22px; }
+  li { margin: 6px 0; }
+  a { color: var(--link); }
+  a:hover { text-decoration: none; }
+  code {
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+  }
+  strong { font-weight: 600; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.95rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  th { font-weight: 600; }
+  thead tr { border-bottom: 2px solid var(--rule); }
+  .meta {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin: 0 0 32px;
+  }
+  .meta strong { color: var(--fg); }
+  hr {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 32px 0;
+  }
+  .callout {
+    background: var(--code-bg);
+    border-left: 3px solid var(--accent);
+    padding: 12px 16px;
+    margin: 16px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  @media print {
+    body { font-size: 11pt; }
+    main { padding: 0; max-width: none; }
+    h2 { page-break-after: avoid; }
+    table, .callout { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Privacy Policy — FreeReader</h1>
+<p class="meta">
+  <strong>Application:</strong> FreeReader (<code>com.justin.docreader.coqui</code>)<br>
+  <strong>Last updated:</strong> 2026-05-18
+</p>
+
+<h2>1. Who We Are</h2>
+<p>FreeReader is an offline document reader and text-to-speech application developed by Justin.</p>
+<p>Contact: <a href="mailto:jthiba1995@gmail.com">jthiba1995@gmail.com</a></p>
+
+<h2>2. What Information the App Handles On-Device</h2>
+<p>FreeReader has no internet connection. The app declares no <code>android.permission.INTERNET</code>; it cannot make network calls. All document processing — parsing, text-to-speech, reading-position tracking — runs entirely on your device.</p>
+<p>The following information is stored in the app's private database (<code>databases/docreader.db</code>) and app-private file storage under <code>files/</code>:</p>
+<p><strong>Document files</strong> — Imported document bytes are written to <code>files/library/&lt;sha256&gt;.&lt;ext&gt;</code> (app-private, mode 0700). Only you can access this storage.</p>
+<p><strong>Parsed document content</strong> — The app extracts text from your documents (PDF via PdfBox-Android, EPUB via Readium, DOCX via a built-in parser, TXT/Markdown directly). The parsed sentence-level text is stored in the local database so the TTS engine can read without re-parsing on every open.</p>
+<p><strong>Document metadata</strong> — Title, author (from file metadata), format, file size in bytes, total character count, import date, last-read timestamp, and a SHA-256 content fingerprint of the imported bytes (used to deduplicate imports and re-link the document after a device restore).</p>
+<p><strong>Source file path</strong> — The Storage Access Framework URI (<code>content://...</code>) used to import each document is retained so the app can re-link the file after a device restore.</p>
+<p><strong>Reading positions</strong> — Section, paragraph, sentence index, and character offset — one record per document, updated as you read.</p>
+<p><strong>Annotations</strong> — If you create highlights or bookmarks: the text range, annotation type, color, and any note or label you write. The first 200 characters of the highlighted passage are also stored as a recovery anchor.</p>
+<p><strong>App preferences</strong> — Playback speed, selected TTS voice, and the last file-picker folder you opened, stored in a local DataStore preferences file (<code>files/datastore/user_preferences.preferences_pb</code>).</p>
+
+<h2>3. Where Your Data Goes</h2>
+<div class="callout"><strong>Nowhere off your device — with one OS-level exception.</strong></div>
+<p>Android's built-in Auto Backup feature periodically copies the app's database and preferences file to <strong>your own Google Drive account</strong>. The app does not initiate this; Android does it automatically on your behalf (typically when your device is charging and on Wi-Fi). The backup includes:</p>
+<ul>
+  <li>All parsed document text and metadata</li>
+  <li>Reading positions and annotations</li>
+  <li>App preferences (playback speed, voice, last picker URI)</li>
+</ul>
+<p>The backup <strong>does not</strong> include the original imported document files (<code>files/library/</code>) or the TTS model files (<code>files/tts/</code>); these are excluded by the app's backup configuration because of their size.</p>
+<p>This data is transmitted by Android to your Google Drive under your own Google account. The developer has no access to it. It is not shared with any third party.</p>
+<p>To opt out, disable Auto Backup for FreeReader in your device's Google account settings (Google → Backup → App data).</p>
+<p><strong>Manual backup (in-app):</strong> The Library screen includes a Backup / Restore option that exports your full library — database, preferences, and original document files — into a single <code>.zip</code> file that you save to a location of your choosing. This backup goes wherever you direct it; the app does not upload it anywhere.</p>
+
+<h2>4. Permissions</h2>
+<table>
+  <thead><tr><th>Permission</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td><code>FOREGROUND_SERVICE</code></td><td>Keeps TTS playback running when the app is in the background</td></tr>
+    <tr><td><code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code></td><td>Required subtype for audio-playback foreground services on Android 14+</td></tr>
+    <tr><td><code>POST_NOTIFICATIONS</code></td><td>Displays the TTS playback notification and media controls in the status bar</td></tr>
+  </tbody>
+</table>
+<p>The app uses Android's Storage Access Framework (SAF) to let you select documents. This requires no storage permission; you explicitly grant access to each file through the system file picker.</p>
+
+<h2>5. Third-Party SDKs</h2>
+<p>All SDKs listed below run entirely on-device and make no network calls.</p>
+<table>
+  <thead><tr><th>SDK</th><th>Purpose</th><th>Makes network calls?</th></tr></thead>
+  <tbody>
+    <tr><td>Readium 3.x</td><td>EPUB parsing and layout</td><td>No</td></tr>
+    <tr><td>PdfBox-Android</td><td>PDF text extraction</td><td>No</td></tr>
+    <tr><td>sherpa-onnx (Piper VITS)</td><td>On-device text-to-speech (bundled model)</td><td>No</td></tr>
+    <tr><td>Hilt / Dagger</td><td>Dependency injection</td><td>No</td></tr>
+    <tr><td>Room (SQLite)</td><td>Local database</td><td>No</td></tr>
+    <tr><td>DataStore</td><td>Local preferences</td><td>No</td></tr>
+    <tr><td>Timber</td><td>Debug-only logging; silent in release builds</td><td>No</td></tr>
+    <tr><td>kotlinx.coroutines / kotlinx.serialization</td><td>Async operations and JSON encoding</td><td>No</td></tr>
+  </tbody>
+</table>
+<p><strong>Firebase note:</strong> Firebase libraries (Authentication, Firestore, Cloud Storage) are listed in the project's dependency file for a planned future cloud-sync feature that is <strong>not present in this version</strong>. No Firebase service is initialized; no data is transmitted to Firebase or Google's Firebase infrastructure.</p>
+
+<h2>6. Children's Privacy</h2>
+<p>FreeReader is not directed at children under 13 and does not target the children's audience. The app does not knowingly handle any data from children. Because the app does not collect personal information from users directly — document content stays on your device unless backed up by Android's Auto Backup to your own Google account — there is no special child-data processing to disclose.</p>
+
+<h2>7. Your Rights</h2>
+<p><strong>Delete your data.</strong> Swipe a row in the Library screen and confirm to remove a document; the row vanishes immediately from the library view. Re-importing the same file restores its annotations and reading position. Soft-deleted records currently remain in the on-device database until you uninstall the app — a scheduled purge for soft-deleted rows is planned for a future version. To remove everything on the device immediately, uninstall the app: this clears all app-private storage instantly. You can also delete the app's Auto Backup snapshot from Google Drive (Google Drive → Storage → Backups).</p>
+<p><strong>Export your data.</strong> Library → Backup creates a <code>.zip</code> containing your full library, annotations, and reading positions. You control where the file is saved.</p>
+<p><strong>Remove on-device data entirely.</strong> Uninstalling the app removes all app-private files and the local database. This does not automatically delete the Auto Backup copy in your Google Drive; you must delete that separately.</p>
+
+<h2>8. Changes to This Policy</h2>
+<p>If a future version of the app changes how data is handled (for example, when cloud sync is introduced), this policy will be updated and the "last updated" date above will change. Continued use of the app after an update constitutes acceptance of the revised policy.</p>
+
+<h2>9. Contact</h2>
+<p>Questions about this policy: <a href="mailto:jthiba1995@gmail.com">jthiba1995@gmail.com</a></p>
+
+</main>
+</body>
+</html>
