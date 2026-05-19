@@ -7,7 +7,7 @@
 
 ## 1. Who We Are
 
-FreeReader is an offline document reader and text-to-speech application developed by Justin.
+FreeReader is an offline document reader and text-to-speech application developed by **Good Enough Tools**.
 Contact: jthiba1995@gmail.com
 
 ---

@@ -1,7 +1,7 @@
 # freereader-legal
 
-Public legal documents for the **FreeReader** Android app
-(`com.justin.docreader.coqui` — offline document reader and on-device TTS).
+Public legal documents for **FreeReader**, an offline document reader and on-device TTS app
+by **Good Enough Tools** (`com.justin.docreader.coqui`).
 
 ## Live links
 
